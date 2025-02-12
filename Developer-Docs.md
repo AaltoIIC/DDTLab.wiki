@@ -40,7 +40,6 @@ routes/
 ```
 
 
-
 # Deployment
 
 - The application is currently deployed on Aalto's static host, meaning that the application needs to be built as a static site. Luckily SvelteKit provides [adapter-static](https://svelte.dev/docs/kit/adapter-static) which generates a static site in `/app/build`. The contents of this directory can then be served as a static site (though some additional [server-specific setup](https://svelte.dev/docs/kit/single-page-apps#Apache) is required for url parameters).
