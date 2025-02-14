@@ -68,7 +68,7 @@ Inside `app/src/lib/helpers.ts`, functions are defined that have generic purpose
 
 ### Exporting TTL or SSD files
 
-
+The functions that take the current application state (`currentSystemMeta`, `currentNodes`, `currentEdges`, `currentReqs`) and return the contents of the TTL or SSD files are inside `src/lib/sidebar/conversions.ts`.
 
 # Deployment
 
