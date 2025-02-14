@@ -39,6 +39,26 @@ routes/
 └── +page.svelte               <-- Contains the layout and logic for the main page (imports components from src/lib/dashboard)
 ```
 
+The components used in the main (dashboard) page and the editor are defined inside `app/src/lib` that has the following structure:
+```
+lib/                          <-- All components (and other logic) used in the app
+├── components/               <-- Components added from shadcn/svelte
+├── dashboard/                <-- The system illustration and tile components shown on the main page
+├── editor/                   <-- Components used in the drag-and-drop editor
+|     ├── element-layover/    <-- Components used in the layover that appears when hovering elements in the editor
+|     └── nodes/              <-- Custom node and edge components used in the drag-and-drop (SvelteFlow) editor
+├── sidebar/                  <-- Components used in the editor sidebar
+|     └── requirements/       <-- Components used in the requirements popover
+├── stores/                   <-- Defines persistent stores used to save the state of the application
+└── types/                    <-- Defines TypeScript types used in the application
+```
+
+### Saving application state
+
+### helpers.ts
+
+Inside `app/src/lib/helpers.ts`, functions are defined that have generic purposes (and can be used anywhere in the application, hence they aren't defined inside any one component). Such functions are e.g. `isNameValid`, used to check if a string can be a valid name (no illegal characters), or `formatDate` used to get a `DD.MM.YYYY HH:mm` representation of a date as an ISO string.
+
 
 # Deployment
 
