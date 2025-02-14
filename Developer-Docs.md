@@ -55,10 +55,16 @@ lib/                          <-- All components (and other logic) used in the a
 
 ### Saving application state
 
+
+
 ### helpers.ts
 
 Inside `app/src/lib/helpers.ts`, functions are defined that have generic purposes (and can be used anywhere in the application, hence they aren't defined inside any one component). Such functions are e.g. `isNameValid`, used to check if a string can be a valid name (no illegal characters), or `formatDate` used to get a `DD.MM.YYYY HH:mm` representation of a date as an ISO string.
 
+### Styles
+
+- Inside `app/static/global.css`, CSS variables are defined, such as `--main-color` used to make the application's appearance consistent. When adding new components, it's best to use the variables defined here so that the app remains coherent.
+- Shadcn/svelte components also have a similar appearance, so it's good to use them when possible.
 
 # Deployment
 
