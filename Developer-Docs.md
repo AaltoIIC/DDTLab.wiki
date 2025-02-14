@@ -55,7 +55,20 @@ lib/                          <-- All components (and other logic) used in the a
 
 ### Saving application state
 
+The application's state is stored in persistent stores defined in `lib/stores/stores.ts`. Persistent stores can be used with the same syntax as svelte [writable stores](https://svelte.dev/docs/svelte/svelte-store#writable), but they also save their values in localStorage. Thanks to this, systems that the user defined stay in the browser even if the user exits.
 
+The application uses the following stores:
+- `currentNodes (Node[])`: A list of [SvelteFlow nodes](https://svelteflow.dev/api-reference/types/node) containing information about the components/systems in the system currently being edited (if the user is in the dashboard, its value has no effect).
+- `currentEdges (Edge[])`: A list of [SvelteFlow edges](https://svelteflow.dev/api-reference/types/edge) containing information about the connections in the system currently being edited (if the user is in the dashboard, its value has no effect).
+- `currentSystemMeta`: Metadata of the system currently being edited (if the user is in the dashboard, its value has no effect), e.g. name, id, creation date
+- `systems (SystemType[])`: A list of all systems the user has previously defined. A SystemType contains the system meta as well as the nodes and edges in the system.
+- `history`: A writable store (non-persistent) containing previous values of all the other stores, making the user able to undo and redo actions.
+
+User actions in the interface modify the values of these stores, as shown in the following illustration:
+
+<div align="center">
+ <img alt="Structure" width="600px" height="auto" src="https://github.com/AaltoIIC/DDTLab/blob/main/docs/images/figure%201.png?raw=true" />
+</div>
 
 ### helpers.ts
 
