@@ -66,6 +66,10 @@ Inside `app/src/lib/helpers.ts`, functions are defined that have generic purpose
 - Inside `app/static/global.css`, CSS variables are defined, such as `--main-color` used to make the application's appearance consistent. When adding new components, it's best to use the variables defined here so that the app remains coherent.
 - Shadcn/svelte components also have a similar appearance, so it's good to use them when possible.
 
+### Exporting TTL or SSD files
+
+
+
 # Deployment
 
 - The application is currently deployed on Aalto's static host, meaning that the application needs to be built as a static site. Luckily SvelteKit provides [adapter-static](https://svelte.dev/docs/kit/adapter-static) which generates a static site in `/app/build`. The contents of this directory can then be served as a static site (though some additional [server-specific setup](https://svelte.dev/docs/kit/single-page-apps#Apache) is required for url parameters).
